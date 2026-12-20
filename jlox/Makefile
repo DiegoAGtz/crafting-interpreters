@@ -4,8 +4,9 @@ JAVA = java
 SRC_DIR = src
 BIN_DIR = bin
 
-# Change this to match your package and main class name (e.g., com.example.Main or Main)
 MAIN_CLASS = com.diegoagtz.lox.Lox
+GENERATE_AST = com.diegoagtz.tool.GenerateAst
+
 
 # Find all .java files inside SRC_DIR
 SOURCES := $(shell find $(SRC_DIR) -name "*.java")
@@ -26,5 +27,7 @@ run: compile
 clean:
 	rm -rf $(BIN_DIR)
 
-.PHONY: all compile run clean
+generate-ast: compile
+	$(JAVA) -cp $(BIN_DIR) $(GENERATE_AST) .
 
+.PHONY: all compile run clean
