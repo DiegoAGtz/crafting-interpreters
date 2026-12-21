@@ -28,6 +28,6 @@ clean:
 	rm -rf $(BIN_DIR)
 
 generate-ast: compile
-	$(JAVA) -cp $(BIN_DIR) $(GENERATE_AST) .
+	$(JAVA) -cp $(BIN_DIR) $(GENERATE_AST) ./src/main/java/com/diegoagtz/lox
 
 .PHONY: all compile run clean
